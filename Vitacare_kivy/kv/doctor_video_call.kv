@@ -1,0 +1,66 @@
+#:import dp kivy.metrics.dp
+
+<DoctorVideoCallScreen>:
+    name: "doctor_video_call"
+
+    FloatLayout:
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(15)
+
+        MDTopAppBar:
+            title: "Video Call"
+            md_bg_color: 0.1, 0.5, 0.8, 1
+            specific_text_color: 1, 1, 1, 1
+            left_action_items: [['arrow-left', lambda x: root.go_back()]]
+
+        MDCard:
+            orientation: 'vertical'
+            size_hint: None, None
+            size: dp(400), dp(500)
+            pos_hint: {"center_x": 0.5}
+            elevation: 2
+            padding: [dp(30), dp(30)]
+            spacing: dp(20)
+            md_bg_color: 1, 1, 1, 1
+            radius: [dp(12),]
+
+            MDIcon:
+                icon: "video"
+                theme_text_color: "Custom"
+                text_color: 0.1, 0.5, 0.8, 1
+                font_size: "64sp"
+                halign: "center"
+
+            MDLabel:
+                text: "Start a video consultation with your patient"
+                theme_text_color: "Custom"
+                text_color: 0.1, 0.3, 0.6, 1
+                font_style: "Subtitle1"
+                halign: "center"
+
+            MDLabel:
+                text: "This will open a Jitsi meeting in your browser"
+                theme_text_color: "Secondary"
+                font_style: "Body2"
+                halign: "center"
+
+            MDRaisedButton:
+                text: "Start Video Call"
+                size_hint: 0.8, None
+                height: dp(48)
+                pos_hint: {"center_x": 0.5}
+                md_bg_color: 0.1, 0.5, 0.8, 1
+                on_release: root.start_call()
+
+        Widget:
+            size_hint_y: None
+            height: dp(20)

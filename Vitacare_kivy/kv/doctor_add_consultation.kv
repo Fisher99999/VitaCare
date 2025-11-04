@@ -1,0 +1,152 @@
+<DoctorAddConsultationScreen>:
+    name: "doctor_add_consultation"
+    
+    # Background
+    FloatLayout:
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.95, 0.98, 1  # Consistent light gray background
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(15)
+
+        # Header Section
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: 0.1
+            spacing: dp(10)
+            padding: [dp(10), dp(5), dp(10), dp(5)]
+
+            # Header with Title and Actions
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_y: 1
+                padding: [dp(5), 0, dp(5), 0]
+                
+                MDIconButton:
+                    icon: "arrow-left"
+                    theme_text_color: "Custom"
+                    text_color: 0.1, 0.5, 0.8, 1
+                    pos_hint: {"x": 0, "center_y": 0.5}
+                    on_release: root.cancel_submission()
+
+                MDLabel:
+                    text: "Add Consultation"
+                    theme_text_color: "Custom"
+                    text_color: 0.1, 0.3, 0.6, 1
+                    font_style: "H5"
+                    bold: True
+                    halign: "center"
+                    size_hint_x: 0.8
+
+        # Main Content
+        ScrollView:
+            do_scroll_x: False
+            bar_width: dp(4)
+            bar_color: 0.1, 0.5, 0.8, 0.3
+            bar_inactive_color: 0.1, 0.5, 0.8, 0.1
+            effect_cls: "ScrollEffect"
+
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(15)
+                padding: [dp(10), dp(10)]
+
+                # Form Card
+                MDCard:
+                    orientation: 'vertical'
+                    size_hint: None, None
+                    size: dp(400), dp(500)
+                    pos_hint: {"center_x": 0.5}
+                    elevation: 2
+                    padding: [dp(20), dp(20), dp(20), dp(20)]
+                    spacing: dp(16)
+                    md_bg_color: 1, 1, 1, 1
+                    radius: [dp(12),]
+
+                    MDLabel:
+                        text: "Diagnosis / Summary"
+                        theme_text_color: "Custom"
+                        text_color: 0.1, 0.3, 0.6, 1
+                        font_style: "Subtitle1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        padding: [0, 0, 0, dp(4)]
+                        
+                    MDTextField:
+                        id: diagnosis_input
+                        mode: "rectangle"
+                        line_color_normal: 0.8, 0.8, 0.8, 1
+                        line_color_focus: 0.1, 0.5, 0.8, 1
+                        line_anim: True
+                        size_hint_y: None
+                        height: dp(48)
+
+                    MDLabel:
+                        text: "Notes"
+                        theme_text_color: "Custom"
+                        text_color: 0.1, 0.3, 0.6, 1
+                        font_style: "Subtitle1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        padding: [0, dp(8), 0, dp(4)]
+                        
+                    MDTextField:
+                        id: consult_notes
+                        mode: "rectangle"
+                        multiline: True
+                        helper_text: "Add detailed consultation notes (optional)"
+                        helper_text_mode: "on_focus"
+                        line_color_normal: 0.8, 0.8, 0.8, 1
+                        line_color_focus: 0.1, 0.5, 0.8, 1
+                        line_anim: True
+                        size_hint_y: None
+                        height: dp(120)
+
+                    MDLabel:
+                        text: "Follow-up (optional)"
+                        theme_text_color: "Custom"
+                        text_color: 0.1, 0.3, 0.6, 1
+                        font_style: "Subtitle1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        padding: [0, dp(8), 0, dp(4)]
+                        
+                    MDTextField:
+                        id: followup_input
+                        mode: "rectangle"
+                        helper_text: "Provide follow-up instructions if needed"
+                        helper_text_mode: "on_focus"
+                        line_color_normal: 0.8, 0.8, 0.8, 1
+                        line_color_focus: 0.1, 0.5, 0.8, 1
+                        line_anim: True
+                        size_hint_y: None
+                        height: dp(48)
+
+                    # Buttons Row
+                    BoxLayout:
+                        orientation: 'horizontal'
+                        size_hint_y: None
+                        height: dp(48)
+                        spacing: dp(10)
+                        padding: [dp(0), dp(10), dp(0), dp(0)]
+                        
+                        MDRaisedButton:
+                            text: "Submit"
+                            size_hint_x: 0.5
+                            md_bg_color: 0.1, 0.5, 0.8, 1
+                            on_release: root.add_consultation()
+                            
+                        MDFlatButton:
+                            text: "Cancel"
+                            size_hint_x: 0.5
+                            theme_text_color: "Custom"
+                            text_color: 0.1, 0.5, 0.8, 1
+                            on_release: root.cancel_submission()
